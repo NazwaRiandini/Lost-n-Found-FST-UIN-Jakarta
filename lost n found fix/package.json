@@ -1,0 +1,14 @@
+{
+  "name": "lost-found-fst",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web Lost & Found FST UIN Jakarta (React + Express + SQLite)",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently -n backend,frontend -c blue,yellow \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "test": "npm test --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
