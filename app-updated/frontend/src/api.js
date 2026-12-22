@@ -1,4 +1,3 @@
-// Semua pemanggilan ke backend ada di file ini
 const KUNCI_TOKEN = 'lf_token'
 const RAILWAY_URL = 'https://lost-n-found-fst-uin-jakarta-production-8332e3e0.up.railway.app'
 
