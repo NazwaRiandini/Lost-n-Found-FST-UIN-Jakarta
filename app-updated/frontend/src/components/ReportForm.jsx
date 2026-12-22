@@ -18,15 +18,15 @@ export default function ReportForm({ jenis, kategori, onSukses }) {
     if ([d.namaPelapor, d.nimPelapor, d.namaBarang, d.ciri, d.lokasi, d.tanggal].some(v => !v.trim()) || !d.idKategori) return setGalat('Semua data wajib diisi.')
     if (!/^\d{8,15}$/.test(d.nimPelapor.trim())) return setGalat('NIM harus berupa angka 8-15 digit.')
     if (!/^(\+62|0)8\d{7,12}$/.test(d.noWa.replace(/[\s-]/g, ''))) return setGalat('Nomor WhatsApp tidak valid.')
-    if (!hilang) {
-      if (!foto) return setGalat('Foto wajib diunggah.')
+    if (!hilang && !foto) return setGalat('Foto wajib diunggah.')
+    if (foto) {
       if (!['image/jpeg', 'image/png'].includes(foto.type)) return setGalat('Format foto harus JPG atau PNG.')
       if (foto.size > 5 * 1024 * 1024) return setGalat('Ukuran foto maksimal 5 MB.')
     }
     const form = new FormData()
     form.append('jenis', jenis)
     Object.entries(d).forEach(([k, v]) => form.append(k, v))
-    if (!hilang) form.append('foto', foto)
+    if (foto) form.append('foto', foto)
     setKirim(true)
     try {
       await api.buatLaporan(form)
@@ -58,9 +58,10 @@ export default function ReportForm({ jenis, kategori, onSukses }) {
         <input name="noWa" type="tel" placeholder="08xxxxxxxxxx" maxLength={16} value={d.noWa} onChange={ubah} />
         <div className="hint" style={{ marginTop: 4 }}>Dipakai supaya {hilang ? 'penemu' : 'pemilik'} bisa menghubungimu. Nomor ini terlihat di detail laporan.</div>
       </div>
-      {!hilang && (
-        <div className="w"><label>Foto barang (JPG/PNG, maks 5 MB)</label><input type="file" accept="image/jpeg,image/png" onChange={e => setFoto(e.target.files[0] ?? null)} /></div>
-      )}
+      <div className="w">
+        <label>Foto barang (JPG/PNG, maks 5 MB{hilang ? ', opsional' : ''})</label>
+        <input type="file" accept="image/jpeg,image/png" onChange={e => setFoto(e.target.files[0] ?? null)} />
+      </div>
       {galat && <div className="err">{galat}</div>}
       <div className="w"><button className="btn p" type="submit" disabled={kirim}>{kirim ? 'Mengirim...' : 'Kirim laporan'}</button></div>
     </form>
