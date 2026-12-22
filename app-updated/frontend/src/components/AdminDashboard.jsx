@@ -20,7 +20,6 @@ export default function AdminDashboard({ versi, onDetail }) {
   return (
     <div className="card">
       <h2>Admin Dashboard</h2>
-      <p className="sub">Verifikasi kepemilikan dilakukan tatap muka, lalu hasilnya dicatat di sini.</p>
       <div className="stat">{kartu.map(([n, label]) => <div key={label}><b>{n}</b><span>{label}</span></div>)}</div>
       {aktif.length === 0 && <div className="empty">Tidak ada laporan aktif.</div>}
       {aktif.map(i => (
