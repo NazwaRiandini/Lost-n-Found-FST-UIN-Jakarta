@@ -16,7 +16,7 @@ export default function AdminDashboard({ versi, onDetail }) {
 
   if (galat) return <div className="empty"><Icon name="info" />{galat}</div>
   if (!r) return <div className="empty"><Icon name="box" />Memuat data...</div>
-  const kartu = [[r.total, 'Total laporan'], [r.aktif, 'LOST (aktif)'], [r.selesai, 'FOUND (selesai)'], [r.belumDiverifikasi, 'Belum diverifikasi']]
+  const kartu = [[r.total, 'Total laporan'], [r.aktif, 'LOST'], [r.selesai, 'FOUND'], [r.belumDiverifikasi, 'Belum diverifikasi']]
   return (
     <div className="card">
       <h2>Admin Dashboard</h2>
