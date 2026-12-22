@@ -1,17 +1,17 @@
 import Icon from './Icon.jsx'
 
 const langkah = [
-  ['gift', 'Nemu barang?', 'Lapor lewat “Lapor Barang Temuan”, upload foto, dan sebutkan lokasinya.'],
-  ['file', 'Kehilangan barang?', 'Catat lewat “Lapor Barang Hilang” beserta nomor WhatsApp kamu.'],
-  ['search', 'Cari barang', 'Pakai kolom pencarian. Hanya laporan aktif yang akan muncul.'],
-  ['shield', 'Verifikasi admin', 'Admin memverifikasi pemilik secara tatap muka, lalu status jadi FOUND setelah barang diserahkan.']
+  ['gift', 'Nemu barang?', 'Lapor lewat Barang Temuan, unggah foto, lalu cantumkan lokasi ditemukannya.'],
+  ['file', 'Kehilangan barang?', 'Isi form Barang Hilang beserta detail ciri barang dan nomor aktif untuk koordinasi admin.'],
+  ['search', 'Cari barang', 'Gunakan kolom pencarian atau filter status untuk memantau laporan yang masih berjalan.'],
+  ['shield', 'Pengambilan & verifikasi', 'Datang langsung ke admin untuk verifikasi kepemilikan sebelum mengambil barang; setelah diserahkan, status diubah jadi FOUND.']
 ]
 
 export default function InfoPage() {
   return (
     <div className="card">
       <h2>Gimana cara pakainya?</h2>
-      <p className="sub">Empat langkah simpel buat nemuin atau mengembalikan barang.</p>
+      <p className="sub">Empat langkah singkat untuk melaporkan, mencari, dan mengembalikan barang.</p>
       <div className="steps">
         {langkah.map(([ikon, judul, isi]) => (
           <div className="st" key={judul}>
