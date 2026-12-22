@@ -38,7 +38,7 @@ export default function ItemList({ kategori, versi, onDetail, onUbahStatus }) {
         <input value={kataKunci} onChange={e => setKataKunci(e.target.value)} placeholder="Cari barang temuan (contoh: tumblr, dompet).." />
       </div>
       <div className="fr">
-        <Seg value={status} onChange={setStatus} options={[['all', 'Semua'], ['aktif', 'LOST (Aktif)'], ['selesai', 'FOUND (Selesai)']]} />
+        <Seg value={status} onChange={setStatus} options={[['all', 'Semua'], ['aktif', 'LOST'], ['selesai', 'FOUND']]} />
         <Seg biru value={jenis} onChange={setJenis} options={[['all', 'Semua Tipe'], ['ditemukan', 'Barang Temuan'], ['hilang', 'Barang Hilang']]} />
       </div>
       <div className="cats">
