@@ -1,5 +1,5 @@
 import Icon from './Icon.jsx'
-import { formatTanggal, kataKerjaJenis, labelJenis } from '../utils.js'
+import { formatTanggal, kataKerjaJenis, labelJenis, urlGambar } from '../utils.js'
 
 // onUbahStatus hanya diberikan di dashboard admin: label LOST jadi bisa diklik
 export default function ItemCard({ item, onDetail, onUbahStatus }) {
@@ -8,7 +8,7 @@ export default function ItemCard({ item, onDetail, onUbahStatus }) {
   return (
     <div className="it">
       <div className="ph">
-        {item.foto ? <img src={item.foto} alt={item.namaBarang} /> : <Icon name="box" />}
+        {item.foto ? <img src={urlGambar(item.foto)} alt={item.namaBarang} /> : <Icon name="box" />}
         <span className="tg">{labelJenis(item.jenis)}</span>
         {selesai || !onUbahStatus ? (
           <span className={'bd' + (selesai ? ' f' : '')}>{selesai ? 'FOUND' : 'LOST'}</span>

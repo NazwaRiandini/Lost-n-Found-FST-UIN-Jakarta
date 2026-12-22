@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Icon from './Icon.jsx'
 import Modal from './Modal.jsx'
-import { formatTanggal, labelJenis, waLink } from '../utils.js'
+import { formatTanggal, labelJenis, urlGambar, waLink } from '../utils.js'
 
 // admin = true hanya diberikan dari dashboard admin (menampilkan data pribadi pelapor)
 export default function DetailDialog({ item, admin, onClose }) {
@@ -18,7 +18,7 @@ export default function DetailDialog({ item, admin, onClose }) {
     <Modal onClose={onClose} className={isLandscape ? 'dlg-wide' : ''}>
       {item.foto && (
         <div className={`detail-ph${isLandscape ? ' is-landscape' : ' is-portrait'}`}>
-          <img src={item.foto} alt={item.namaBarang} onLoad={handleImgLoad} />
+          <img src={urlGambar(item.foto)} alt={item.namaBarang} onLoad={handleImgLoad} />
         </div>
       )}
       <h2>{item.namaBarang}</h2>
