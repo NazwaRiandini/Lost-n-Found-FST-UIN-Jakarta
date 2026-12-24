@@ -7,7 +7,9 @@ function Seg({ options, value, onChange, biru }) {
   return (
     <div className={'seg' + (biru ? ' b' : '')}>
       {options.map(([v, label]) => (
-        <button key={v} className={value === v ? 'on' : ''} onClick={() => onChange(v)}>{label}</button>
+        <button key={v} className={value === v ? 'on' : ''} onClick={() => onChange(v)}>
+          {label}
+        </button>
       ))}
     </div>
   )
@@ -33,7 +35,6 @@ export default function ItemList({ kategori, versi, onDetail, onUbahStatus, onHa
     return () => { batal = true; clearTimeout(t) }
   }, [kataKunci, status, jenis, idKategori, versi])
 
-  // Filter rentang tanggal kejadian langsung di sisi frontend
   const filteredItems = useMemo(() => {
     if (!items) return null
     if (!dariTanggal && !sampaiTanggal) return items
@@ -42,7 +43,6 @@ export default function ItemList({ kategori, versi, onDetail, onUbahStatus, onHa
     const endMs = sampaiTanggal ? new Date(`${sampaiTanggal}T23:59:59.999`).getTime() : Infinity
 
     return items.filter(i => {
-      // Sesuaikan kalau nama field tanggal di API kamu beda (misal: i.tanggal, i.tanggalKejadian, i.created_at)
       const raw = i.tanggalKejadian || i.tanggal || i.createdAt || i.created_at
       if (!raw) return false
       const tglMs = new Date(raw).getTime()
@@ -62,68 +62,101 @@ export default function ItemList({ kategori, versi, onDetail, onUbahStatus, onHa
 
   return (
     <section>
-      <div className="sw">
-        <Icon name="search" />
-        <input
-          value={kataKunci}
-          onChange={e => setKataKunci(e.target.value)}
-          placeholder="Cari barang temuan (contoh: tumblr, dompet).."
-        />
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '10px',
+          flexWrap: 'wrap',
+          marginBottom: '14px',
+        }}
+      >
+        <div
+          className="sw"
+          style={{
+            flex: '1 1 260px',
+            margin: 0,
+          }}
+        >
+          <Icon name="search" />
+          <input
+            value={kataKunci}
+            onChange={e => setKataKunci(e.target.value)}
+            placeholder="Cari barang temuan (contoh: tumblr, dompet).."
+          />
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            flexWrap: 'nowrap',
+            flexShrink: 0,
+          }}
+        >
+          <input
+            type="date"
+            value={dariTanggal}
+            max={sampaiTanggal || undefined}
+            onChange={e => setDariTanggal(e.target.value)}
+            title="Dari tanggal"
+            style={{
+              width: '132px',
+              minWidth: '132px',
+              padding: '10px 10px',
+              borderRadius: '999px',
+              border: '1px solid #334155',
+              background: '#0f172a',
+              color: '#f8fafc',
+              fontSize: '12px',
+              colorScheme: 'dark',
+            }}
+          />
+          <span style={{ fontSize: '12px', opacity: 0.7 }}>–</span>
+          <input
+            type="date"
+            value={sampaiTanggal}
+            min={dariTanggal || undefined}
+            onChange={e => setSampaiTanggal(e.target.value)}
+            title="Sampai tanggal"
+            style={{
+              width: '132px',
+              minWidth: '132px',
+              padding: '10px 10px',
+              borderRadius: '999px',
+              border: '1px solid #334155',
+              background: '#0f172a',
+              color: '#f8fafc',
+              fontSize: '12px',
+              colorScheme: 'dark',
+            }}
+          />
+          {(dariTanggal || sampaiTanggal || kataKunci) && (
+            <button
+              type="button"
+              onClick={resetSemua}
+              style={{
+                padding: '10px 14px',
+                borderRadius: '999px',
+                border: '1px solid #334155',
+                background: '#1e293b',
+                color: '#f8fafc',
+                fontSize: '12px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Reset
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="fr">
         <Seg value={status} onChange={setStatus} options={[['all', 'Semua'], ['aktif', 'LOST'], ['selesai', 'FOUND']]} />
         <Seg biru value={jenis} onChange={setJenis} options={[['all', 'Semua Tipe'], ['ditemukan', 'Barang Temuan'], ['hilang', 'Barang Hilang']]} />
-      </div>
-
-      {/* Baris Filter Tanggal Kejadian + Reset */}
-      <div className="fr" style={{ alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginTop: '10px' }}>
-        <span style={{ fontSize: '13px', opacity: 0.85 }}>Tanggal kejadian:</span>
-        <input
-          type="date"
-          value={dariTanggal}
-          max={sampaiTanggal || undefined}
-          onChange={e => setDariTanggal(e.target.value)}
-          style={{
-            padding: '7px 12px',
-            borderRadius: '999px',
-            border: '1px solid #5b86e5',
-            background: 'transparent',
-            color: 'inherit',
-            fontSize: '13px',
-          }}
-        />
-        <span style={{ fontSize: '13px', opacity: 0.85 }}>s/d</span>
-        <input
-          type="date"
-          value={sampaiTanggal}
-          min={dariTanggal || undefined}
-          onChange={e => setSampaiTanggal(e.target.value)}
-          style={{
-            padding: '7px 12px',
-            borderRadius: '999px',
-            border: '1px solid #5b86e5',
-            background: 'transparent',
-            color: 'inherit',
-            fontSize: '13px',
-          }}
-        />
-        <button
-          type="button"
-          onClick={resetSemua}
-          style={{
-            padding: '7px 16px',
-            borderRadius: '999px',
-            border: 'none',
-            background: '#24304d',
-            color: '#f8fafc',
-            fontSize: '13px',
-            fontWeight: 600,
-            cursor: 'pointer',
-          }}
-        >
-          Reset
-        </button>
       </div>
 
       <div className="cats">
