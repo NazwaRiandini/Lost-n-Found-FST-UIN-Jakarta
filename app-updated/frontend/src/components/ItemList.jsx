@@ -13,7 +13,7 @@ function Seg({ options, value, onChange, biru }) {
   )
 }
 
-export default function ItemList({ kategori, versi, onDetail, onUbahStatus }) {
+export default function ItemList({ kategori, versi, onDetail, onUbahStatus, onHapus }) {
   const [kataKunci, setKataKunci] = useState('')
   const [status, setStatus] = useState('all')
   const [jenis, setJenis] = useState('all')
@@ -57,7 +57,7 @@ export default function ItemList({ kategori, versi, onDetail, onUbahStatus }) {
           {items.length === 0 ? (
             <div className="empty"><Icon name="search" />{kataKunci ? 'Barang tidak ditemukan. Coba ubah kata kunci atau filter.' : 'Belum ada laporan yang masuk.'}</div>
           ) : (
-            <div className="grid">{items.map(i => <ItemCard key={i.idLaporan} item={i} onDetail={onDetail} onUbahStatus={onUbahStatus} />)}</div>
+            <div className="grid">{items.map(i => <ItemCard key={i.idLaporan} item={i} onDetail={onDetail} onUbahStatus={onUbahStatus} onHapus={onHapus} />)}</div>
           )}
         </>
       )}

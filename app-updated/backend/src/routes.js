@@ -42,5 +42,6 @@ r.get('/auth/saya', wajibLogin, auth.saya)
 r.get('/admin/ringkasan', wajibLogin, wajibPeran('admin'), lap.ringkasan)
 r.patch('/laporan/:id/verifikasi', wajibLogin, wajibPeran('admin'), lap.verifikasi)
 r.patch('/laporan/:id/selesai', wajibLogin, wajibPeran('admin'), lap.selesai)
+r.delete('/laporan/:id', wajibLogin, wajibPeran('admin'), lap.hapus)
 
 export default r

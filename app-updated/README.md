@@ -43,7 +43,7 @@ Kalau mau jalan terpisah (dua terminal): `cd backend && npm run dev` dan `cd fro
 
 ## Cara pakai
 - **Pelapor tidak perlu login.** Web langsung terbuka ke dashboard. Untuk melapor, buka tab *Lapor Barang Temuan* atau *Lapor Barang Hilang*, lalu isi form (wajib mengisi **nama**, **NIM**, dan **nomor WhatsApp**).
-- **Admin** buka halaman khusus **http://localhost:5173/admin** (tidak ada tombol login admin di halaman mahasiswa): username `admin`, kata sandi `admin123` (dibuat otomatis). Untuk sementara hanya username `admin` yang bisa masuk. Di dashboard, admin memantau semua laporan (dengan NIM) dan mengubah status dengan **klik label LOST** pada kartu barang, lalu konfirmasi di popup *"Ubah status jadi FOUND?"*. Kalau laporan belum diverifikasi, catatan serah terima (opsional) otomatis dicatat sebagai verifikasi di langkah yang sama.
+- **Admin** buka halaman khusus **http://localhost:5173/admin** (tidak ada tombol login admin di halaman mahasiswa): username `admin`, kata sandi `admin123` (dibuat otomatis). Untuk sementara hanya username `admin` yang bisa masuk. Di dashboard, admin memantau semua laporan (dengan NIM) dan mengubah status dengan **klik label LOST** pada kartu barang, lalu konfirmasi di popup *"Ubah status jadi FOUND?"*. Kalau laporan belum diverifikasi, catatan serah terima (opsional) otomatis dicatat sebagai verifikasi di langkah yang sama. Tombol **Hapus** di kartu barang menghapus laporan beserta fotonya secara permanen (ada popup konfirmasi).
 - Ganti akun admin lewat `backend/.env` (salin dari `.env.example`): `ADMIN_NIM` (dipakai sebagai username), `ADMIN_PASSWORD`, `JWT_SECRET`.
 - Nama, NIM, dan nomor WhatsApp pelapor hanya terlihat oleh admin (di dashboard `/admin`). Pengunjung biasa hanya melihat data barangnya.
 
@@ -67,6 +67,7 @@ Kalau kamu pernah menjalankan versi lama (dengan login mahasiswa), tabel `lapora
 | GET | /api/admin/ringkasan | admin | dashboard |
 | PATCH | /api/laporan/:id/verifikasi | admin | UC-05 |
 | PATCH | /api/laporan/:id/selesai | admin | UC-06 (wajib sudah diverifikasi) |
+| DELETE | /api/laporan/:id | admin | Hapus laporan permanen (data dan foto) |
 
 ## Pengujian
 ```

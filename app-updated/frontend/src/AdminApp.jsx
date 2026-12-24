@@ -5,6 +5,7 @@ import Header from './components/Header.jsx'
 import ItemList from './components/ItemList.jsx'
 import DetailDialog from './components/DetailDialog.jsx'
 import StatusDialog from './components/StatusDialog.jsx'
+import HapusDialog from './components/HapusDialog.jsx'
 import AdminLogin from './components/AdminLogin.jsx'
 import Icon from './components/Icon.jsx'
 
@@ -14,6 +15,7 @@ export default function AdminApp() {
   const [ringkasan, setRingkasan] = useState(null)
   const [detail, setDetail] = useState(null)
   const [ubahStatus, setUbahStatus] = useState(null)
+  const [hapus, setHapus] = useState(null)
   const [versi, setVersi] = useState(0)
   const [dark, toggleDark] = useTema()
   const [toast, setToast] = useToast()
@@ -36,7 +38,8 @@ export default function AdminApp() {
 
   const berhasilLogin = ({ token, pengguna }) => { simpanToken(token); setAdmin(pengguna); setToast('Login admin berhasil') }
   const selesai = item => { setUbahStatus(null); setVersi(v => v + 1); setToast(`"${item.namaBarang}" sekarang berstatus FOUND`) }
-  const sesiHabis = () => { setUbahStatus(null); keluar(); setToast('Sesi habis, silakan login ulang') }
+  const terhapus = item => { setHapus(null); setVersi(v => v + 1); setToast(`Laporan "${item.namaBarang}" dihapus`) }
+  const sesiHabis = () => { setUbahStatus(null); setHapus(null); keluar(); setToast('Sesi habis, silakan login ulang') }
 
   const kartu = ringkasan && [[ringkasan.total, 'Total laporan'], [ringkasan.aktif, 'LOST (aktif)'], [ringkasan.selesai, 'FOUND (selesai)'], [ringkasan.belumDiverifikasi, 'Belum diverifikasi']]
 
@@ -53,12 +56,13 @@ export default function AdminApp() {
               <p className="sub">Pantau semua laporan. Klik label <b>LOST</b> di pojok foto barang untuk mengubahnya jadi <b>FOUND</b> setelah barang dikembalikan ke pemiliknya.</p>
               {kartu && <div className="stat">{kartu.map(([n, label]) => <div key={label}><b>{n}</b><span>{label}</span></div>)}</div>}
             </div>
-            <ItemList kategori={kategori} versi={versi} onDetail={setDetail} onUbahStatus={setUbahStatus} />
+            <ItemList kategori={kategori} versi={versi} onDetail={setDetail} onUbahStatus={setUbahStatus} onHapus={setHapus} />
           </>
         )}
       </main>
       {detail && <DetailDialog item={detail} admin onClose={() => setDetail(null)} />}
       {ubahStatus && <StatusDialog item={ubahStatus} onClose={() => setUbahStatus(null)} onSelesai={selesai} onSesiHabis={sesiHabis} />}
+      {hapus && <HapusDialog item={hapus} onClose={() => setHapus(null)} onTerhapus={terhapus} onSesiHabis={sesiHabis} />}
       {toast && <div className="toast">{toast}</div>}
     </>
   )

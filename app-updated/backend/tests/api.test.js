@@ -139,6 +139,21 @@ test('tanpa login tidak bisa verifikasi; admin harus verifikasi dulu baru selesa
   assert.ok(cari.data.every(x => x.idLaporan !== idLaporan)) // sudah selesai, tidak muncul di pencarian
 })
 
+test('hapus laporan: hanya admin, data dan foto ikut terhapus', async () => {
+  const f = formLaporan({ namaBarang: 'Laporan iseng' })
+  f.append('foto', foto(), 'a.png')
+  const buat = await kirim(f)
+  assert.equal(buat.status, 201)
+  const id = buat.data.idLaporan
+  const berkas = path.join(tmp, 'uploads', path.basename(buat.data.foto))
+  assert.ok(fs.existsSync(berkas))
+  assert.equal((await api(`/api/laporan/${id}`, { method: 'DELETE' })).status, 401) // tanpa login ditolak
+  assert.equal((await api(`/api/laporan/${id}`, { method: 'DELETE', token: tokenAdmin })).status, 200)
+  assert.equal((await api(`/api/laporan/${id}`)).status, 404)
+  assert.ok(!fs.existsSync(berkas))
+  assert.equal((await api(`/api/laporan/${id}`, { method: 'DELETE', token: tokenAdmin })).status, 404) // sudah tidak ada
+})
+
 test('edge: pengiriman laporan yang terlalu sering dibatasi (429)', async () => {
   let kode = 0
   for (let i = 0; i < 40 && kode !== 429; i++) kode = (await kirim(formLaporan({ lokasi: '' }))).status

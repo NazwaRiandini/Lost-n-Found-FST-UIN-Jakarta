@@ -1,8 +1,8 @@
 import Icon from './Icon.jsx'
 import { formatTanggal, kataKerjaJenis, labelJenis, urlGambar } from '../utils.js'
 
-// onUbahStatus hanya diberikan di dashboard admin: label LOST jadi bisa diklik
-export default function ItemCard({ item, onDetail, onUbahStatus }) {
+// onUbahStatus dan onHapus hanya diberikan di dashboard admin
+export default function ItemCard({ item, onDetail, onUbahStatus, onHapus }) {
   const kataKerja = kataKerjaJenis(item.jenis)
   const selesai = item.status === 'selesai'
   return (
@@ -24,7 +24,10 @@ export default function ItemCard({ item, onDetail, onUbahStatus }) {
         <div className="m"><Icon name="cal" /><span>Tanggal {kataKerja}: {formatTanggal(item.tanggal)}</span></div>
         {item.nimPelapor && <div className="m"><span>Pelapor: {item.namaPelapor} ({item.nimPelapor})</span></div>}
         {item.idVerifikator && <span className="vf"><Icon name="ok" />Terverifikasi Tatap Muka</span>}
-        <button className="btn" onClick={() => onDetail(item)}>Detail</button>
+        <div className="aks">
+          <button className="btn" onClick={() => onDetail(item)}>Detail</button>
+          {onHapus && <button className="btn hapus" onClick={() => onHapus(item)}>Hapus</button>}
+        </div>
       </div>
     </div>
   )

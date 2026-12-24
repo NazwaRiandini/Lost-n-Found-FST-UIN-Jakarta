@@ -43,5 +43,9 @@ export default {
   buatLaporan: form => minta('/laporan', { method: 'POST', form }),
   verifikasi: (id, catatan) => minta(`/laporan/${id}/verifikasi`, { method: 'PATCH', body: { catatan } }),
   selesai: id => minta(`/laporan/${id}/selesai`, { method: 'PATCH' }),
+<<<<<<< HEAD
+=======
+  hapus: id => minta(`/laporan/${id}`, { method: 'DELETE' }),
+>>>>>>> da48e6b (Update app-updated changes)
   ringkasan: () => minta('/admin/ringkasan')
 }

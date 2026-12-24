@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { config } from '../config.js'
 import * as laporanRepo from '../repositories/laporanRepository.js'
 import * as kategoriRepo from '../repositories/kategoriRepository.js'
 import { validasiLaporan } from '../validators/laporanValidator.js'
@@ -87,6 +88,15 @@ export const selesai = (req, res) => {
   if (laporan.status === 'selesai') return res.status(409).json({ pesan: 'Laporan sudah berstatus selesai.' })
   if (!laporan.idVerifikator) return res.status(409).json({ pesan: 'Verifikasi kepemilikan harus dilakukan lebih dulu.' })
   res.json(laporanRepo.ubahStatusSelesai(laporan.idLaporan))
+}
+
+// Hapus permanen (khusus admin): data di database dan file fotonya
+export const hapus = (req, res) => {
+  const laporan = ambilLaporan(req, res)
+  if (!laporan) return
+  laporanRepo.hapus(laporan.idLaporan)
+  if (laporan.foto) hapusFoto({ path: path.join(config.uploadDir, path.basename(laporan.foto)) }) // basename: cegah path traversal
+  res.json({ pesan: 'Laporan dihapus.' })
 }
 
 export const ringkasan = (req, res) => res.json(laporanRepo.ringkasan())

@@ -46,6 +46,9 @@ export const ubahStatusSelesai = idLaporan => {
   return cariById(idLaporan)
 }
 
+export const hapus = idLaporan =>
+  db.prepare('DELETE FROM laporan WHERE idLaporan = ?').run(idLaporan)
+
 export const ringkasan = () => db.prepare(`SELECT
   COUNT(*) AS total,
   COALESCE(SUM(status = 'aktif'), 0) AS aktif,

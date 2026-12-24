@@ -861,3 +861,30 @@
     transform: scale(1.06);
     box-shadow: 0 0 0 5px rgba(255, 85, 96, .35);
     }
+
+    .btn.hapus {
+    background: #d93f4c;
+    color: #fff;
+    border: 0;
+    }
+
+    .btn.hapus:hover {
+    background: #b9303c;
+    }
+
+    .btn.hapus:disabled {
+    opacity: .6;
+    cursor: default;
+    }
+
+    .in .aks {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 12px;
+    }
+
+    .in .aks .btn {
+    margin-top: 0;
+    }
