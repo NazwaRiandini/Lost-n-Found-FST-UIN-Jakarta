@@ -42,3 +42,5 @@ app-updated/
     │   └── styles.css
     ├── vercel.json         # SPA rewrite agar rute /admin tidak 404
     └── package.json
+
+    staging test
