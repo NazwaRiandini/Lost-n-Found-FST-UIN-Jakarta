@@ -2,6 +2,8 @@
 
 Aplikasi web pelaporan barang hilang dan temuan untuk lingkungan Fakultas Sains dan Teknologi (FST) UIN Syarif Hidayatullah Jakarta. Mahasiswa dapat melaporkan barang hilang/temuan beserta foto, sementara pengelola dapat memverifikasi dan memperbarui status laporan melalui dashboard admin.
 
+(staging test)
+
 ## Live Demo
 
 - **Frontend (Mahasiswa):** https://lost-n-found-fst-uin-jakartaaa.vercel.app
@@ -43,4 +45,3 @@ app-updated/
     ├── vercel.json         # SPA rewrite agar rute /admin tidak 404
     └── package.json
 
-    staging test
